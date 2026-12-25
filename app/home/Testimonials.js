@@ -1,8 +1,9 @@
 'use client';
 
 import { useRef, useMemo } from 'react';
-import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Star, ExternalLink } from 'lucide-react';
 import { useLanguage } from '../components/i18n/LanguageProvider';
+import { trackEvent } from '@/lib/analytics';
 
 function StarRow({ rating }) {
   const full = Math.round(Number(rating) || 0);
@@ -137,6 +138,20 @@ export default function Testimonials({ initialReviews = [] }) {
           >
             <ChevronRight size={20} />
           </button>
+        </div>
+
+        <div style={{ textAlign: 'center', marginTop: '2.25rem' }}>
+          <a
+            href="https://maps.google.com/?q=Jay+Khodiyal+mini+oil+mill+Motavadala+Kalavad+Jamnagar"
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-outline btn-sm"
+            onClick={() => trackEvent('google_review_click', { source: 'testimonials' })}
+          >
+            <Star size={15} fill="currentColor" style={{ color: 'var(--gold)' }} />
+            {t.reviews.googleBtn}
+            <ExternalLink size={14} />
+          </a>
         </div>
       </div>
     </section>

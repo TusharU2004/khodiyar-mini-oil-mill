@@ -67,6 +67,11 @@ const Footer = () => {
                   {t.footer.wholesale}
                 </Link>
               </li>
+              <li>
+                <Link href="/delivery-policy" className="nav-link nav-link-light">
+                  {t.footer.deliveryPolicy}
+                </Link>
+              </li>
             </ul>
           </div>
 

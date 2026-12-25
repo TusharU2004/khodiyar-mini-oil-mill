@@ -119,6 +119,7 @@ const translations = {
       eyebrow: "Verified Customer Love",
       title: "Stories From Gujarat Kitchens",
       lead: "Families across Rajkot, Kalavad, Jamnagar, and Surat trust Khodiyar Oil Mill for pure, chemical-free groundnut oil every single month.",
+      googleBtn: "Review Us on Google Maps",
     },
     map: {
       eyebrow: "Visit Our Mill",
@@ -138,8 +139,61 @@ const translations = {
       visitContact: "Visit & Contact",
       rajkotLink: "Delivery in Rajkot",
       wholesale: "Wholesale Inquiry",
+      deliveryPolicy: "Delivery & Purity Policy",
       waFloat: "Order on WhatsApp",
       callMill: "Call Mill",
+    },
+    inner: {
+      aboutEyebrow: "Our Family Heritage",
+      aboutTitle: "About Khodiyar Oil Mill",
+      aboutLead:
+        "A family-owned business rooted in the traditions of Gujarat, dedicated to providing pure, chemical-free groundnut oil to homes across Rajkot, Kalavad, and beyond.",
+      storyTitle: "Our Story",
+      storyBody:
+        "Khodiyar Oil Mill was born from a simple idea: to bring back the authentic taste, aroma, and health benefits of traditionally made groundnut oil. Based in Motavadala, Kalavad (near Rajkot), we follow time-tested oil extraction methods with zero chemical refining.",
+      missionTitle: "Our Mission",
+      missionBody:
+        "Our mission is to deliver 100% pure and healthy groundnut oil to every household. We support local farmers in Gujarat and preserve traditional steam-heating techniques built on quality, transparency, and long-term family trust.",
+      teamEyebrow: "People Behind the Purity",
+      teamTitle: "Meet Our Family Team",
+      teamLead:
+        "Every bottle is backed by generations of milling knowledge and personal care from our family to yours.",
+      processEyebrow: "Farm-to-Bottle Craft",
+      processTitle: "Our Traditional Oil-Making Process",
+      processLead:
+        "From local Saurashtra farms to your family kitchen, Khodiyar Oil Mill guarantees purity, hygiene, and honest craft at every step.",
+      processCtaTitle: "Taste the Purity Yourself",
+      processCtaSub: "Order freshly milled 1L, 5L, or 15Kg packs directly from our mill.",
+      processCtaBtn: "Explore Oil Packs",
+      productEyebrow: "Fresh From Motavadala",
+      productTitle: "Pure Groundnut Oil Products",
+      productLead:
+        "Traditional steam-heated, unrefined groundnut oil packed fresh in 1L bottles, 5L family cans, and 15Kg bulk tins with free home delivery in Rajkot and nearby areas.",
+      productWhyEyebrow: "Purity Guarantee",
+      productWhyTitle: "Why Choose Our Groundnut Oil?",
+      faqEyebrow: "Helpful Answers",
+      faqTitle: "Frequently Asked Questions",
+      faqLead:
+        "Find clear answers about our pure groundnut oil, steam-heating process, pack sizes, and home delivery across Rajkot & Gujarat.",
+      faqCtaTitle: "Still have a question?",
+      faqCtaSub: "Our team is happy to help with orders, purity details, or bulk rates.",
+      faqCtaWa: "Ask on WhatsApp",
+      faqCtaForm: "Contact Form",
+      contactEyebrow: "Get In Touch",
+      contactTitle: "Contact Khodiyar Oil Mill",
+      contactLead:
+        "Questions about our groundnut oil, home delivery, or wholesale 15Kg tin pricing? Reach out — our family team replies promptly.",
+      contactPanelEyebrow: "Direct Contact",
+      contactPanelTitle: "Visit or Call Our Mill",
+      contactPanelDesc:
+        "We welcome home buyers, retail shops, restaurants, and bulk partners across Rajkot and Gujarat.",
+      contactWaBtn: "Chat on WhatsApp",
+      contactFormTitle: "Send Us a Message",
+      contactFormSub: "Fill out the form below and we will get back to you as soon as possible.",
+      policyEyebrow: "Transparent Policies",
+      policyTitle: "Delivery, Purity & Replacement Policy",
+      policyLead:
+        "Clear, honest terms for home delivery, wholesale tins, batch freshness, and damaged-pack replacements across Rajkot and Gujarat.",
     },
   },
   gu: {
@@ -258,6 +312,7 @@ const translations = {
       eyebrow: "ગ્રાહકોનો વિશ્વાસ",
       title: "ગુજરાતના રસોડાઓમાંથી રિવ્યૂ",
       lead: "રાજકોટ, કાલાવડ, જામનગર અને સુરતના પરિવારો દર મહિને ખોડિયાર ઓઇલ મિલના શુદ્ધ સીંગતેલ પર વિશ્વાસ રાખે છે.",
+      googleBtn: "Google Maps પર રિવ્યૂ આપો",
     },
     map: {
       eyebrow: "અમારી મિલની મુલાકાત લો",
@@ -277,8 +332,60 @@ const translations = {
       visitContact: "સરનામું અને સંપર્ક",
       rajkotLink: "રાજકોટ ડિલિવરી",
       wholesale: "હોલસેલ પૂછપરછ",
+      deliveryPolicy: "ડિલિવરી અને શુદ્ધતા નીતિ",
       waFloat: "WhatsApp ઓર્ડર",
       callMill: "મિલ પર કૉલ કરો",
+    },
+    inner: {
+      aboutEyebrow: "અમારો પારિવારિક વારસો",
+      aboutTitle: "ખોડિયાર ઓઇલ મિલ વિશે",
+      aboutLead:
+        "ગુજરાતની પરંપરાઓ સાથે જોડાયેલો પારિવારિક વ્યવસાય, જે રાજકોટ, કાલાવડ અને આસપાસના પરિવારોને શુદ્ધ અને કેમિકલ-મુક્ત સીંગતેલ પૂરું પાડે છે.",
+      storyTitle: "અમારી કહાની",
+      storyBody:
+        "ખોડિયાર ઓઇલ મિલનો ઉદ્દેશ્ય સરળ છે: પરંપરાગત રીતે બનેલા સીંગતેલનો અસલી સ્વાદ, સુગંધ અને આરોગ્ય લાભ દરેક ઘર સુધી પહોંચાડવો. મોટાવડાલા, કાલાવડ (રાજકોટ નજીક) સ્થિત અમારી મિલમાં કોઈપણ કેમિકલ રિફાઇનિંગ વગર તેલ બનાવવામાં આવે છે.",
+      missionTitle: "અમારો ધ્યેય",
+      missionBody:
+        "દરેક પરિવારને ૧૦૦% શુદ્ધ અને પૌષ્ટિક સીંગતેલ આપવું એ અમારો ધ્યેય છે. અમે ગુજરાતના સ્થાનિક ખેડૂતોને સહકાર આપીએ છીએ અને ગુણવત્તા, પારદર્શિતા તથા વિશ્વાસ સાથે પરંપરાગત સ્ટીમ-હીટિંગ પદ્ધતિ જાળવીએ છીએ.",
+      teamEyebrow: "શુદ્ધતા પાછળનો પરિવાર",
+      teamTitle: "અમારી ટીમને મળો",
+      teamLead: "દરેક બોટલ અને ટીન પાછળ પેઢીઓનો અનુભવ અને અમારા પરિવારની સંભાળ છે.",
+      processEyebrow: "ખેતરથી બોટલ સુધીની રીત",
+      processTitle: "પરંપરાગત સીંગતેલ બનાવવાની પ્રક્રિયા",
+      processLead:
+        "સૌરાષ્ટ્રના ખેતરોથી તમારા રસોડા સુધી, ખોડિયાર ઓઇલ મિલ દરેક પગલે શુદ્ધતા અને સ્વચ્છતાની ખાતરી આપે છે.",
+      processCtaTitle: "શુદ્ધતાનો અસલી સ્વાદ માણો",
+      processCtaSub: "તાજું પીસેલું ૧ લિટર, ૫ લિટર કે ૧૫ કિલો પેક સીધું મિલમાંથી મંગાવો.",
+      processCtaBtn: "પેક સાઇઝ જુઓ",
+      productEyebrow: "મોટાવડાલાથી તાજું પેકિંગ",
+      productTitle: "શુદ્ધ સીંગતેલ પ્રોડક્ટ્સ",
+      productLead:
+        "રાજકોટ અને આસપાસના વિસ્તારોમાં ફ્રી હોમ ડિલિવરી સાથે ૧ લિટર બોટલ, ૫ લિટર ફેમિલી કેન અને ૧૫ કિલો બલ્ક ટીનમાં ઉપલબ્ધ.",
+      productWhyEyebrow: "શુદ્ધતા ગેરંટી",
+      productWhyTitle: "અમારું સીંગતેલ કેમ પસંદ કરવું?",
+      faqEyebrow: "ઉપયોગી જવાબો",
+      faqTitle: "વારંવાર પૂછાતા પ્રશ્નો",
+      faqLead:
+        "અમારા શુદ્ધ સીંગતેલ, સ્ટીમ-હીટિંગ પ્રક્રિયા, પેક સાઇઝ અને રાજકોટ ડિલિવરી વિશેના તમામ પ્રશ્નોના સ્પષ્ટ જવાબો.",
+      faqCtaTitle: "હજુ કોઈ પ્રશ્ન છે?",
+      faqCtaSub: "ઓર્ડર, શુદ્ધતા કે બલ્ક રેટ માટે અમારી ટીમ મદદ કરવા તૈયાર છે.",
+      faqCtaWa: "WhatsApp પર પૂછો",
+      faqCtaForm: "સંપર્ક ફોર્મ",
+      contactEyebrow: "સંપર્ક કરો",
+      contactTitle: "ખોડિયાર ઓઇલ મિલનો સંપર્ક કરો",
+      contactLead:
+        "હોમ ડિલિવરી, ૧ લિટર/૫ લિટર ઓર્ડર કે ૧૫ કિલો હોલસેલ ટીન માટે અમને સંદેશ મોકલો — અમારો પરિવાર ઝડપથી જવાબ આપશે.",
+      contactPanelEyebrow: "સીધો સંપર્ક",
+      contactPanelTitle: "મિલની મુલાકાત લો અથવા કૉલ કરો",
+      contactPanelDesc:
+        "રાજકોટ અને ગુજરાતના ગ્રાહકો, દુકાનદારો, હોટલો અને બલ્ક ભાગીદારોનું સ્વાગત છે.",
+      contactWaBtn: "WhatsApp પર વાત કરો",
+      contactFormTitle: "અમને સંદેશ મોકલો",
+      contactFormSub: "નીચેનું ફોર્મ ભરો, અમે શક્ય તેટલી ઝડપથી તમારો સંપર્ક કરીશું.",
+      policyEyebrow: "પારદર્શક નીતિઓ",
+      policyTitle: "ડિલિવરી, શુદ્ધતા અને રિપ્લેસમેન્ટ નીતિ",
+      policyLead:
+        "રાજકોટ અને ગુજરાતમાં હોમ ડિલિવરી, હોલસેલ ટીન, તાજગી અને ડેમેજ પેક રિપ્લેસમેન્ટ માટેની સ્પષ્ટ વિગતો.",
     },
   },
 };

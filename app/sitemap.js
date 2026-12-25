@@ -72,6 +72,12 @@ export default function sitemap() {
       changeFrequency: 'monthly',
       priority: 0.7,
     },
+    {
+      url: `${SITE_URL}/delivery-policy`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.65,
+    },
     ...guideEntries,
   ];
 }

@@ -1,10 +1,11 @@
 import Script from "next/script";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
+import InnerPageHero from "../components/i18n/InnerPageHero";
 import Products from "../home/Products";
 import PackFinder from "../home/PackFinder";
 import TrustStrip from "../home/TrustStrip";
-import { ShieldCheck, Truck, Flame } from "lucide-react";
+import ProductWhySection from "./ProductWhySection";
 import { getPublicReviews } from "@/lib/publicData";
 
 export const dynamic = "force-dynamic";
@@ -100,65 +101,18 @@ const ProductPage = async () => {
 
       <Header />
       <main>
-        <section className="page-hero">
-          <div className="container">
-            <span className="section-eyebrow on-dark">Fresh From Motavadala</span>
-            <h1>Pure Groundnut Oil Products</h1>
-            <p>
-              Traditional steam-heated, unrefined groundnut oil packed fresh in
-              1L bottles, 5L family cans, and 15Kg bulk tins with free home
-              delivery in Rajkot and nearby areas.
-            </p>
-          </div>
-        </section>
+        <InnerPageHero
+          eyebrowKey="productEyebrow"
+          titleKey="productTitle"
+          leadKey="productLead"
+        />
 
         <TrustStrip />
 
         <Products showComparison={true} />
         <PackFinder />
 
-        <section className="product-info-section">
-          <div className="container">
-            <div className="section-header">
-              <span className="section-eyebrow">Purity Guarantee</span>
-              <h2>Why Choose Our Groundnut Oil?</h2>
-              <div className="section-divider"></div>
-            </div>
-
-            <div className="product-info-grid">
-              <div className="product-info-card">
-                <div className="feature-icon-wrap" style={{ marginBottom: "1rem" }}>
-                  <Flame size={22} />
-                </div>
-                <h3>Traditional Steam Extraction</h3>
-                <p>
-                  Gentle steam heating preserves natural nutrients, golden
-                  colour, and authentic nutty aroma — never chemically refined.
-                </p>
-              </div>
-              <div className="product-info-card">
-                <div className="feature-icon-wrap" style={{ marginBottom: "1rem" }}>
-                  <ShieldCheck size={22} />
-                </div>
-                <h3>Zero Chemicals or Additives</h3>
-                <p>
-                  Free from preservatives, artificial flavouring, or blending.
-                  Safe and wholesome for daily frying, tadka, and family meals.
-                </p>
-              </div>
-              <div className="product-info-card">
-                <div className="feature-icon-wrap" style={{ marginBottom: "1rem" }}>
-                  <Truck size={22} />
-                </div>
-                <h3>Home &amp; Wholesale Delivery</h3>
-                <p>
-                  Available in 1L, 5L, and 15Kg tins for homes, restaurants,
-                  caterers, and retailers across Gujarat.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+        <ProductWhySection />
       </main>
       <Footer />
     </>
