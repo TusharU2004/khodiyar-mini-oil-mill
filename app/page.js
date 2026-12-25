@@ -1,40 +1,42 @@
-// app/page.js
-
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
 import Hero from "./home/Hero";
+import TrustStrip from "./home/TrustStrip";
 import Features from "./home/Features";
 import Video from "./home/Video";
 import Products from "./home/Products";
+import PackFinder from "./home/PackFinder";
 import Testimonials from "./home/Testimonials";
 import Map from "./home/Map";
+import { getPublicReviews } from "@/lib/publicData";
 
-/* ✅ HOMEPAGE SEO METADATA */
+export const dynamic = "force-dynamic";
+
 export const metadata = {
-  title: "Pure Groundnut Oil in Jamnagar | Khodiyar Oil Mill",
+  title: "Pure Groundnut Oil in Rajkot | Khodiyar Oil Mill",
   description:
-    "Buy 100% pure groundnut oil made using traditional steam heating methods. Free home delivery in Jamnagar, Kalavad & nearby areas.",
+    "Buy 100% pure groundnut oil made using traditional steam heating methods near Rajkot. Free home delivery in Rajkot, Kalavad & nearby areas.",
+  alternates: {
+    canonical: "/",
+  },
 };
 
-export default function Home() {
+export default async function Home() {
+  const reviews = await getPublicReviews();
+
   return (
     <>
       <Header />
-
       <main>
-
-        {/* Hero already contains the H1 – PERFECT */}
         <Hero />
-
-        {/* SEO-supporting sections */}
+        <TrustStrip />
         <Features />
         <Video />
         <Products />
-        <Testimonials />
+        <PackFinder />
+        <Testimonials initialReviews={reviews} />
         <Map />
-
       </main>
-
       <Footer />
     </>
   );

@@ -42,7 +42,7 @@ export default function AdminLogin() {
           <Image src="/global/logo.png" alt="Khodiyar Oil Mill Logo" width={120} height={70} />
         </div>
         <h2>Admin Login</h2>
-        <p className="login-subtitle">Manage your Khodiya Mini Oil Mill site</p>
+        <p className="login-subtitle">Manage your Khodiyar Oil Mill store &amp; records</p>
         <form onSubmit={handleSubmit}>
           <input
             type="email"

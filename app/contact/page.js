@@ -1,174 +1,117 @@
-"use client";
-
-import { useState } from "react";
+import { MapPin, Phone, Clock, Mail, MessageCircle } from "lucide-react";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
+import ContactForm from "./ContactForm";
 
-const ContactPage = () => {
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    contact: "",
-    subject: "",
-    reason: "",
-  });
+export const metadata = {
+  title: "Contact Us",
+  description:
+    "Contact Khodiyar Oil Mill near Rajkot (Motavadala, Kalavad) for pure groundnut oil home delivery, 1L/5L orders, and wholesale 15Kg tins.",
+  alternates: {
+    canonical: "/contact",
+  },
+};
 
-  const [loading, setLoading] = useState(false);
-  const [successVisible, setSuccessVisible] = useState(false);
-  const [errorMsg, setErrorMsg] = useState("");
-
-  const onChange = (e) => {
-    setForm((s) => ({ ...s, [e.target.name]: e.target.value }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setErrorMsg("");
-    setLoading(true);
-
-    if (!form.name || !form.email || !form.contact || !form.subject) {
-      setErrorMsg("Please fill all required fields.");
-      setLoading(false);
-      return;
-    }
-
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-
-      const data = await res.json();
-
-      // ✅ check the same response structure as your other APIs
-      if (!res.ok || !data.success) {
-        throw new Error(data?.error || "Failed to send message.");
-      }
-
-      // ✅ success case
-      setSuccessVisible(true);
-      setForm({
-        name: "",
-        email: "",
-        contact: "",
-        subject: "",
-        reason: "",
-      });
-
-      // hide success message after 3 seconds
-      setTimeout(() => setSuccessVisible(false), 3000);
-    } catch (err) {
-      console.error("Contact form error:", err);
-      setErrorMsg(err.message || "Something went wrong. Try again later.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
+export default function ContactPage() {
   return (
     <>
       <Header />
-      <main className="contact-section">
-        <div className="container">
-          <h2>📍 Get in Touch With Us</h2>
-          <p>
-            We’d love to hear from you! Whether you have a question about our
-            products, services, or anything else, our team is ready to answer
-            all your questions.
-          </p>
+      <main>
+        <section className="page-hero">
+          <div className="container">
+            <span className="section-eyebrow on-dark">Get In Touch</span>
+            <h1>Contact Khodiyar Oil Mill</h1>
+            <p>
+              Questions about our groundnut oil, home delivery, or wholesale
+              15Kg tin pricing? Reach out — our family team replies promptly.
+            </p>
+          </div>
+        </section>
 
-          <form className="contact-form" onSubmit={handleSubmit}>
-            <div className="form-grid">
-              <div className="form-group">
-                <label htmlFor="name">Name</label>
-                <input
-                  value={form.name}
-                  onChange={onChange}
-                  type="text"
-                  id="name"
-                  name="name"
-                  required
-                />
-              </div>
-              <div className="form-group">
-                <label htmlFor="email">Email</label>
-                <input
-                  value={form.email}
-                  onChange={onChange}
-                  type="email"
-                  id="email"
-                  name="email"
-                  required
-                />
-              </div>
-            </div>
+        <section className="contact-section">
+          <div className="container">
+            <div className="contact-grid">
+              <aside className="contact-info-panel">
+                <span className="section-eyebrow on-dark">Direct Contact</span>
+                <h2>Visit or Call Our Mill</h2>
+                <p>
+                  We welcome home buyers, retail shops, restaurants, and bulk
+                  partners across Rajkot and Gujarat.
+                </p>
 
-            <div className="form-grid">
-              <div className="form-group">
-                <label htmlFor="contact">Contact Number</label>
-                <input
-                  value={form.contact}
-                  onChange={onChange}
-                  type="tel"
-                  id="contact"
-                  name="contact"
-                  required
-                />
-              </div>
-              <div className="form-group">
-                <label htmlFor="subject">Subject</label>
-                <input
-                  value={form.subject}
-                  onChange={onChange}
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  required
-                />
-              </div>
-            </div>
+                <div className="map-details-list">
+                  <div className="map-detail-item">
+                    <div className="map-detail-icon">
+                      <MapPin size={18} />
+                    </div>
+                    <div>
+                      <strong>Address</strong>
+                      <span>
+                        Khodiyar Oil Mill, Motavadala, Kalavad (Near Rajkot),
+                        Jamnagar Dist., Gujarat – 361162
+                      </span>
+                    </div>
+                  </div>
 
-            <div className="form-group full-width">
-              <label htmlFor="reason">Reason (Optional)</label>
-              <textarea
-                value={form.reason}
-                onChange={onChange}
-                id="reason"
-                name="reason"
-                rows="5"
-              ></textarea>
-            </div>
+                  <div className="map-detail-item">
+                    <div className="map-detail-icon">
+                      <Phone size={18} />
+                    </div>
+                    <div>
+                      <strong>Phone</strong>
+                      <a href="tel:+917043169204">+91 70431 69204</a>
+                    </div>
+                  </div>
 
-            <div className="form-group">
-              <button type="submit" className="btn" disabled={loading}>
-                {loading ? "Sending..." : "Submit"}
-              </button>
-            </div>
+                  <div className="map-detail-item">
+                    <div className="map-detail-icon">
+                      <Mail size={18} />
+                    </div>
+                    <div>
+                      <strong>Email</strong>
+                      <a href="mailto:khodiyaroilmill@outlook.com">
+                        khodiyaroilmill@outlook.com
+                      </a>
+                    </div>
+                  </div>
 
-            {errorMsg && (
-              <p className="text-red-600 mt-2 text-sm">{errorMsg}</p>
-            )}
-
-            {successVisible && (
-              <div
-                className="contact-success"
-                role="status"
-                aria-live="polite"
-                style={{ marginTop: 12 }}
-              >
-                <div className="success-box">
-                  <strong>Thank you!</strong> Your message has been sent. We
-                  will contact you soon.
+                  <div className="map-detail-item">
+                    <div className="map-detail-icon">
+                      <Clock size={18} />
+                    </div>
+                    <div>
+                      <strong>Hours</strong>
+                      <span>11:00 AM – 5:00 PM</span>
+                    </div>
+                  </div>
                 </div>
+
+                <a
+                  href="https://wa.me/917043169204?text=Hello%20Khodiyar%20Oil%20Mill!%20I%20would%20like%20to%20inquire%20about%20groundnut%20oil."
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-gold"
+                  style={{ width: "100%" }}
+                >
+                  <MessageCircle size={17} />
+                  Chat on WhatsApp
+                </a>
+              </aside>
+
+              <div className="contact-form-card">
+                <h2>Send Us a Message</h2>
+                <p style={{ marginBottom: "1.75rem", fontSize: "0.94rem" }}>
+                  Fill out the form below and we will get back to you as soon as
+                  possible.
+                </p>
+
+                <ContactForm />
               </div>
-            )}
-          </form>
-        </div>
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
     </>
   );
-};
-
-export default ContactPage;
+}

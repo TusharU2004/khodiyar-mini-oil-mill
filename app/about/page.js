@@ -1,132 +1,132 @@
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
+import TrustStrip from "../home/TrustStrip";
 import Image from "next/image";
+import { Heart, Sprout } from "lucide-react";
 
-/* ✅ PAGE SEO METADATA */
 export const metadata = {
-    title: "About Khodiyar Oil Mill",
-    description:
-        "Learn about Khodiyar Oil Mill, a family-owned traditional oil mill in Motavadala, Kalavad, Jamnagar producing pure groundnut oil.",
+  title: "About Khodiyar Oil Mill",
+  description:
+    "Learn about Khodiyar Oil Mill, a family-owned traditional oil mill in Motavadala, Kalavad near Rajkot producing pure groundnut oil.",
+  alternates: {
+    canonical: "/about",
+  },
 };
 
+const team = [
+  {
+    img: "/about/f-1.png",
+    name: "Pareshbhai Umretiya",
+    role: "Founder",
+    bio: "With decades of experience in traditional oil milling, Pareshbhai ensures every batch meets strict purity standards.",
+  },
+  {
+    img: "/about/f-2.png",
+    name: "Jayeshbhai Umretiya",
+    role: "Founder",
+    bio: "Jayeshbhai manages direct sourcing from local farmers, ensuring only premium quality groundnuts enter the mill.",
+  },
+  {
+    img: "/about/f-3.png",
+    name: "Tushar Umretiya",
+    role: "Operations & Quality",
+    bio: "Tushar oversees daily operations and maintains quality control by pairing modern management with traditional methods.",
+  },
+  {
+    img: "/about/f-4.png",
+    name: "Brijesh Umretiya",
+    role: "Sales & Marketing",
+    bio: "Brijesh focuses on customer relationships and spreading awareness about pure groundnut oil across Gujarat.",
+  },
+];
+
 const AboutPage = () => {
-    return (
-        <>
-            <Header />
-            <main>
-                {/* --- About Section --- */}
-                <section className="about-section">
-                    <div className="container">
-                        <div className="about-header">
+  return (
+    <>
+      <Header />
+      <main>
+        <section className="page-hero">
+          <div className="container">
+            <span className="section-eyebrow on-dark">Our Family Heritage</span>
+            <h1>About Khodiyar Oil Mill</h1>
+            <p>
+              A family-owned business rooted in the traditions of Gujarat,
+              dedicated to bringing pure, chemical-free groundnut oil to homes
+              across Rajkot, Kalavad, and beyond.
+            </p>
+          </div>
+        </section>
 
-                            {/* ✅ H1 (VERY IMPORTANT) */}
-                            <h1>About Khodiyar Oil Mill</h1>
+        <TrustStrip />
 
-                            <p>
-                                We are a family-owned business rooted in the traditions of Gujarat,
-                                dedicated to providing pure and natural groundnut oil to families
-                                in Jamnagar, Kalavad, and nearby areas.
-                            </p>
-                        </div>
+        <section>
+          <div className="container">
+            <div className="about-story-grid">
+              <div className="about-info-card">
+                <div className="feature-icon-wrap" style={{ marginBottom: "1.1rem" }}>
+                  <Sprout size={24} />
+                </div>
+                <h2>Our Story</h2>
+                <p>
+                  Khodiyar Oil Mill was born from a simple idea: to bring back
+                  the authentic taste, aroma, and health benefits of
+                  traditionally made groundnut oil. Based in Motavadala, Kalavad
+                  (near Rajkot), we follow time-tested oil extraction methods with
+                  zero chemical refining.
+                </p>
+              </div>
 
-                        <div className="about-content">
-                            <div className="about-text">
+              <div className="about-info-card">
+                <div className="feature-icon-wrap" style={{ marginBottom: "1.1rem" }}>
+                  <Heart size={24} />
+                </div>
+                <h2>Our Mission</h2>
+                <p>
+                  Our mission is to deliver 100% pure and healthy groundnut oil
+                  to every household. We support local farmers in Gujarat and
+                  preserve traditional steam-heating techniques built on quality,
+                  transparency, and long-term family trust.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
 
-                                <h2>Our Story</h2>
-                                <p>
-                                    Khodiyar Oil Mill was born from a simple idea: to bring back the
-                                    authentic taste and health benefits of traditionally made
-                                    groundnut oil. Based in Motavadala, Kalavad (Jamnagar), we follow
-                                    time-tested oil extraction methods without chemicals.
-                                </p>
+        <section className="founders-section">
+          <div className="container">
+            <div className="section-header">
+              <span className="section-eyebrow">People Behind the Purity</span>
+              <h2>Meet Our Family Team</h2>
+              <div className="section-divider"></div>
+              <p className="section-lead">
+                Every bottle is backed by generations of milling knowledge and
+                personal care from our family to yours.
+              </p>
+            </div>
 
-                                <h2>Our Mission</h2>
-                                <p>
-                                    Our mission is to deliver 100% pure and healthy groundnut oil to
-                                    every household. We support local farmers in Gujarat and
-                                    preserve traditional oil-making techniques for quality and
-                                    trust.
-                                </p>
-
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                {/* --- Team Section --- */}
-                <section className="founders-section">
-                    <div className="container">
-                        <h2>Meet Our Team</h2>
-
-                        <div className="founders-grid">
-
-                            <div className="founder-card">
-                                <Image
-                                    src="/about/f-1.png"
-                                    alt="Pareshbhai Umretiya - Founder of Khodiyar Oil Mill"
-                                    width={200}
-                                    height={200}
-                                />
-                                <h3>Pareshbhai Umretiya</h3>
-                                <h4>Founder</h4>
-                                <p>
-                                    With decades of experience in traditional oil milling,
-                                    Pareshbhai ensures every bottle meets high purity standards.
-                                </p>
-                            </div>
-
-                            <div className="founder-card">
-                                <Image
-                                    src="/about/f-2.png"
-                                    alt="Jayeshbhai Umretiya - Founder of Khodiyar Oil Mill"
-                                    width={200}
-                                    height={200}
-                                />
-                                <h3>Jayeshbhai Umretiya</h3>
-                                <h4>Founder</h4>
-                                <p>
-                                    Jayeshbhai manages sourcing from local farmers, ensuring only
-                                    premium quality groundnuts are used.
-                                </p>
-                            </div>
-
-                            <div className="founder-card">
-                                <Image
-                                    src="/about/f-3.png"
-                                    alt="Tushar Umretiya - Operations and Quality Manager"
-                                    width={200}
-                                    height={200}
-                                />
-                                <h3>Tushar Umretiya</h3>
-                                <h4>Operations & Quality</h4>
-                                <p>
-                                    Tushar oversees daily operations and maintains quality control
-                                    using modern management with traditional methods.
-                                </p>
-                            </div>
-
-                            <div className="founder-card">
-                                <Image
-                                    src="/about/f-4.png"
-                                    alt="Brijesh Umretiya - Sales and Marketing Head"
-                                    width={200}
-                                    height={200}
-                                />
-                                <h3>Brijesh Umretiya</h3>
-                                <h4>Sales & Marketing</h4>
-                                <p>
-                                    Brijesh focuses on customer relationships and spreading
-                                    awareness about pure groundnut oil across Jamnagar.
-                                </p>
-                            </div>
-
-                        </div>
-                    </div>
-                </section>
-            </main>
-            <Footer />
-        </>
-    );
+            <div className="founders-grid">
+              {team.map((member) => (
+                <article className="founder-card" key={member.name}>
+                  <div className="founder-avatar-wrap">
+                    <Image
+                      src={member.img}
+                      alt={`${member.name} - ${member.role} at Khodiyar Oil Mill`}
+                      width={132}
+                      height={132}
+                    />
+                  </div>
+                  <h3>{member.name}</h3>
+                  <span className="founder-role">{member.role}</span>
+                  <p>{member.bio}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
 };
 
 export default AboutPage;

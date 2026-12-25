@@ -1,6 +1,14 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import {
+  TrendingUp,
+  ShoppingBag,
+  Package,
+  Star,
+  Plus,
+} from 'lucide-react';
 import {
   LineChart,
   Line,
@@ -23,10 +31,9 @@ export default function AdminDashboard() {
   const [monthlyData, setMonthlyData] = useState([]);
   const [pieData, setPieData] = useState([]);
 
-  const COLORS = ['#f7971e', '#ffd200', '#ff9f43', '#fdd835', '#ffa726'];
+  const COLORS = ['#1e3a28', '#c98a2c', '#3c6e4d', '#e0b15c'];
 
   useEffect(() => {
-    // Dummy data for now (replace later with DB/API data)
     const daily = [
       { date: '2025-10-05', earnings: 1200 },
       { date: '2025-10-06', earnings: 1500 },
@@ -38,16 +45,16 @@ export default function AdminDashboard() {
     ];
 
     const monthly = [
-      { month: 'January', earnings: 12000 },
-      { month: 'February', earnings: 9800 },
-      { month: 'March', earnings: 14500 },
-      { month: 'April', earnings: 9000 },
+      { month: 'Jan', earnings: 12000 },
+      { month: 'Feb', earnings: 9800 },
+      { month: 'Mar', earnings: 14500 },
+      { month: 'Apr', earnings: 9000 },
       { month: 'May', earnings: 15500 },
-      { month: 'June', earnings: 13000 },
-      { month: 'July', earnings: 16800 },
-      { month: 'August', earnings: 12000 },
-      { month: 'September', earnings: 19000 },
-      { month: 'October', earnings: 21000 },
+      { month: 'Jun', earnings: 13000 },
+      { month: 'Jul', earnings: 16800 },
+      { month: 'Aug', earnings: 12000 },
+      { month: 'Sep', earnings: 19000 },
+      { month: 'Oct', earnings: 21000 },
     ];
 
     const pie = [
@@ -64,44 +71,99 @@ export default function AdminDashboard() {
 
   return (
     <div className="dashboard-container">
-      <h1>Admin Dashboard</h1>
-      <p>Welcome to Khodiya Mini Oil Mill Admin Panel</p>
+      <div className="dashboard-hero">
+        <div>
+          <h1>Welcome Back to Khodiyar Oil Mill</h1>
+          <p>Monitor sales, purchases, products, customer reviews, and inquiries in one place.</p>
+        </div>
+        <Link href="/admin/sales" className="btn btn-gold btn-sm">
+          <Plus size={16} />
+          New Sales Invoice
+        </Link>
+      </div>
+
+      <div className="kpi-grid">
+        <div className="kpi-card">
+          <div>
+            <div className="kpi-label">Monthly Sales (Sample)</div>
+            <div className="kpi-value">₹21,000</div>
+            <div className="kpi-sub">Connect live DB anytime</div>
+          </div>
+          <div className="kpi-icon">
+            <TrendingUp size={21} />
+          </div>
+        </div>
+        <div className="kpi-card">
+          <div>
+            <div className="kpi-label">Weekly Total (Sample)</div>
+            <div className="kpi-value">₹11,800</div>
+            <div className="kpi-sub">7-day earnings snapshot</div>
+          </div>
+          <div className="kpi-icon">
+            <ShoppingBag size={21} />
+          </div>
+        </div>
+        <div className="kpi-card">
+          <div>
+            <div className="kpi-label">Active Pack Sizes</div>
+            <div className="kpi-value">3 Packs</div>
+            <div className="kpi-sub">1L · 5L · 15Kg Tin</div>
+          </div>
+          <div className="kpi-icon">
+            <Package size={21} />
+          </div>
+        </div>
+        <div className="kpi-card">
+          <div>
+            <div className="kpi-label">Brand Rating</div>
+            <div className="kpi-value">5.0 / 5</div>
+            <div className="kpi-sub">Manage in Reviews</div>
+          </div>
+          <div className="kpi-icon">
+            <Star size={21} />
+          </div>
+        </div>
+      </div>
 
       <div className="chart-section">
-        {/* Daily Earnings Line Chart */}
         <div className="chart-card">
           <h2>Daily Earnings Report</h2>
-          <ResponsiveContainer width="100%" height={300}>
+          <ResponsiveContainer width="100%" height={290}>
             <LineChart data={dailyData}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="date" />
-              <YAxis />
+              <CartesianGrid strokeDasharray="3 3" stroke="#e5d9c3" />
+              <XAxis dataKey="date" tick={{ fill: '#5c4d3e', fontSize: 12 }} />
+              <YAxis tick={{ fill: '#5c4d3e', fontSize: 12 }} />
               <Tooltip />
               <Legend />
-              <Line type="monotone" dataKey="earnings" stroke="#f7971e" strokeWidth={3} />
+              <Line
+                type="monotone"
+                dataKey="earnings"
+                stroke="#1e3a28"
+                strokeWidth={3}
+                dot={{ fill: '#c98a2c', r: 4 }}
+                activeDot={{ r: 6 }}
+              />
             </LineChart>
           </ResponsiveContainer>
         </div>
 
-        {/* Monthly Earnings Bar Chart */}
         <div className="chart-card">
           <h2>Monthly Earnings Report</h2>
-          <ResponsiveContainer width="100%" height={300}>
+          <ResponsiveContainer width="100%" height={290}>
             <BarChart data={monthlyData}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="month" />
-              <YAxis />
+              <CartesianGrid strokeDasharray="3 3" stroke="#e5d9c3" />
+              <XAxis dataKey="month" tick={{ fill: '#5c4d3e', fontSize: 12 }} />
+              <YAxis tick={{ fill: '#5c4d3e', fontSize: 12 }} />
               <Tooltip />
               <Legend />
-              <Bar dataKey="earnings" fill="#ffd200" />
+              <Bar dataKey="earnings" fill="#c98a2c" radius={[8, 8, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
-        {/* Product-wise Earnings Pie Chart */}
         <div className="chart-card pie-card">
           <h2>Product-wise Earnings</h2>
-          <ResponsiveContainer width="100%" height={350}>
+          <ResponsiveContainer width="100%" height={330}>
             <PieChart>
               <Pie
                 data={pieData}
@@ -109,7 +171,7 @@ export default function AdminDashboard() {
                 nameKey="name"
                 cx="50%"
                 cy="50%"
-                outerRadius={120}
+                outerRadius={115}
                 label
               >
                 {pieData.map((entry, index) => (

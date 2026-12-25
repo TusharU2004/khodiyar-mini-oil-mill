@@ -1,6 +1,9 @@
 import Script from "next/script";
-import { Montserrat, Playfair_Display } from "next/font/google";
+import { Montserrat, Playfair_Display, Noto_Sans_Gujarati } from "next/font/google";
+import { LanguageProvider } from "./components/i18n/LanguageProvider";
 import "./globals.css";
+
+const SITE_URL = "https://khodiyar-oil-mill.onrender.com";
 
 // Fonts
 const montserrat = Montserrat({
@@ -15,25 +18,38 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
-// ✅ SEO Metadata (FULL & OPTIMIZED)
+const gujarati = Noto_Sans_Gujarati({
+  subsets: ["gujarati"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-gujarati",
+  display: "swap",
+});
+
+// SEO Metadata
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
+
   title: {
-    default: "Pure Groundnut Oil in Jamnagar | Khodiyar Oil Mill",
+    default: "Pure Groundnut Oil in Rajkot | Khodiyar Oil Mill",
     template: "%s | Khodiyar Oil Mill",
   },
 
   description:
-    "Buy 100% pure groundnut oil made using traditional steam heating methods. Free home delivery across Jamnagar, Gujarat, and major cities in India.",
+    "Buy 100% pure groundnut oil made using traditional steam heating methods near Rajkot. Free home delivery across Rajkot, Kalavad, Jamnagar, Gujarat, and major cities in India.",
+
+  alternates: {
+    canonical: "/",
+  },
 
   keywords: [
-    // 🔰 Brand Keywords
+    // Brand Keywords
     "Khodiyar Oil Mill",
-    "Khodiyar Oil Mill Jamnagar",
+    "Khodiyar Oil Mill Rajkot",
     "Khodiyar Mini Oil Mill",
     "Khodiyar Groundnut Oil",
     "Khodiyar Peanut Oil",
 
-    // 🥜 Core Product Keywords
+    // Core Product Keywords
     "pure groundnut oil",
     "pure peanut oil",
     "traditional groundnut oil",
@@ -42,62 +58,64 @@ export const metadata = {
     "unrefined groundnut oil",
     "desi groundnut oil",
     "indian groundnut oil",
+    "shuddh singtel Rajkot",
 
-    // 🏭 Manufacturer / Mill
+    // Manufacturer / Mill
     "groundnut oil manufacturer",
     "groundnut oil manufacturer in India",
     "groundnut oil mill",
     "traditional oil mill in India",
-    "oil mill in Jamnagar",
+    "oil mill in Rajkot",
+    "oil mill near Rajkot",
     "oil mill in Gujarat",
     "peanut oil manufacturer India",
 
-    // 🛒 Buy / Delivery
+    // Buy / Delivery
     "buy groundnut oil online India",
     "groundnut oil home delivery",
-    "pure groundnut oil delivery India",
+    "pure groundnut oil delivery Rajkot",
     "order groundnut oil online",
     "bulk groundnut oil supplier",
-    "wholesale groundnut oil India",
+    "wholesale groundnut oil Rajkot",
 
-    // 🍳 Health & Cooking
+    // Health & Cooking
     "healthy cooking oil India",
     "best oil for cooking",
     "groundnut oil for daily cooking",
     "groundnut oil for frying",
     "traditional cooking oil India",
 
-    // 🌾 Traditional / Process
+    // Traditional / Process
     "traditional steam heated groundnut oil",
     "village oil mill groundnut oil",
-    "stone mill groundnut oil",
     "farm fresh groundnut oil",
 
-    // 📍 Local + India Coverage
-    "groundnut oil Jamnagar",
-    "groundnut oil Gujarat",
+    // Local + India Coverage
     "groundnut oil Rajkot",
+    "pure groundnut oil Rajkot",
+    "groundnut oil Gujarat",
+    "groundnut oil Jamnagar",
+    "groundnut oil Kalavad",
     "groundnut oil Ahmedabad",
     "groundnut oil Gandhinagar",
     "groundnut oil Surat",
     "groundnut oil India",
     "pure groundnut oil India",
 
-    // 🔍 Near Me
+    // Near Me
     "groundnut oil near me",
     "oil mill near me",
     "pure groundnut oil near me",
 
-    // 📦 Packaging
+    // Packaging
     "1 litre groundnut oil",
     "5 litre groundnut oil",
     "15 kg groundnut oil tin",
   ],
 
-  /* ✅ Icons for Google Search Logo */
   icons: {
-    icon: "/icon.png",        // app/icon.png
-    shortcut: "/favicon.ico", // public/favicon.ico
+    icon: "/icon.png",
+    shortcut: "/favicon.ico",
     apple: "/icon.png",
   },
 
@@ -106,59 +124,106 @@ export const metadata = {
   },
 
   openGraph: {
-    title: "Pure Groundnut Oil in Jamnagar | Khodiyar Oil Mill",
+    title: "Pure Groundnut Oil in Rajkot | Khodiyar Oil Mill",
     description:
-      "100% pure groundnut oil made using traditional steam heating methods. Free home delivery in Jamnagar & major cities.",
-    url: "https://khodiyar-oil-mill.onrender.com",
+      "100% pure groundnut oil made using traditional steam heating methods near Rajkot. Free home delivery in Rajkot & major cities.",
+    url: SITE_URL,
     siteName: "Khodiyar Oil Mill",
+    locale: "en_IN",
     images: [
       {
-        url: "/global/logo.png",
-        width: 800,
-        height: 600,
-        alt: "Khodiyar Oil Mill Logo",
+        url: "/global/hero-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Khodiyar Oil Mill – Pure Groundnut Oil in Rajkot",
       },
     ],
     type: "website",
   },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Pure Groundnut Oil in Rajkot | Khodiyar Oil Mill",
+    description:
+      "100% pure, chemical-free groundnut oil made using traditional steam heating near Rajkot. Free delivery available.",
+    images: ["/global/hero-image.png"],
+  },
 };
 
 export default function RootLayout({ children }) {
-  return (
-    <html lang="en" className={`${montserrat.variable} ${playfair.variable}`}>
-      <body>
+  const localBusinessSchema = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": `${SITE_URL}/#localbusiness`,
+    name: "Khodiyar Oil Mill",
+    description:
+      "Traditional oil mill producing 100% pure, chemical-free steam-heated groundnut oil near Rajkot with home delivery across Gujarat.",
+    url: SITE_URL,
+    logo: `${SITE_URL}/global/logo.png`,
+    image: `${SITE_URL}/global/hero-image.png`,
+    telephone: "+91-70431-69204",
+    email: "khodiyaroilmill@outlook.com",
+    priceRange: "₹₹",
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "11:00",
+        closes: "17:00",
+      },
+    ],
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Motavadala, Kalavad",
+      addressLocality: "Motavadala, Kalavad",
+      addressRegion: "Gujarat",
+      postalCode: "361162",
+      addressCountry: "IN",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 22.2687925,
+      longitude: 70.4717563,
+    },
+    areaServed: [
+      { "@type": "City", name: "Rajkot" },
+      { "@type": "City", name: "Kalavad" },
+      { "@type": "City", name: "Jamnagar" },
+      { "@type": "City", name: "Ahmedabad" },
+      { "@type": "City", name: "Gandhinagar" },
+      { "@type": "City", name: "Surat" },
+      { "@type": "State", name: "Gujarat" },
+      { "@type": "Country", name: "India" },
+    ],
+    hasMap:
+      "https://maps.google.com/?q=Jay+Khodiyal+mini+oil+mill+Motavadala+Kalavad+Jamnagar",
+  };
 
-        {/* ✅ LocalBusiness Schema */}
+  return (
+    <html
+      lang="en"
+      className={`${montserrat.variable} ${playfair.variable} ${gujarati.variable}`}
+    >
+      <body>
+        {/* LocalBusiness Schema */}
         <Script
           id="localbusiness-schema"
           type="application/ld+json"
-          strategy="afterInteractive"
+          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "LocalBusiness",
-              name: "Khodiyar Oil Mill",
-              url: "https://khodiyar-oil-mill.onrender.com",
-              address: {
-                "@type": "PostalAddress",
-                addressLocality: "Motavadala",
-                addressRegion: "Jamnagar",
-                addressCountry: "IN",
-              },
-              areaServed: [
-                "Jamnagar",
-                "Rajkot",
-                "Ahmedabad",
-                "Gandhinagar",
-                "Surat",
-                "Gujarat",
-                "India",
-              ],
-            }),
+            __html: JSON.stringify(localBusinessSchema),
           }}
         />
 
-        {/* ✅ Google Analytics */}
+        {/* Google Analytics */}
         <Script
           strategy="afterInteractive"
           src="https://www.googletagmanager.com/gtag/js?id=G-D87L8S86DV"
@@ -176,13 +241,7 @@ export default function RootLayout({ children }) {
           }}
         />
 
-        {/* ✅ Font Awesome */}
-        <Script
-          src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js"
-          strategy="afterInteractive"
-        />
-
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

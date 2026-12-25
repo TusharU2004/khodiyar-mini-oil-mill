@@ -1,6 +1,7 @@
 'use client';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { LogOut, User, Menu, XCircle, CheckCircle } from 'lucide-react';
+import { LogOut, User, Menu, XCircle, CheckCircle, ExternalLink } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
 
 const Header = ({ onMenuClick }) => {
@@ -14,7 +15,7 @@ const Header = ({ onMenuClick }) => {
       const res = await fetch('/api/admin/logout', { method: 'POST' });
       if (res.ok) {
         showToast('Logout successful!', 'success');
-        setTimeout(() => router.push('/admin/login'), 1000);
+        setTimeout(() => router.push('/admin/login'), 800);
       } else {
         showToast('Logout failed.', 'error');
       }
@@ -23,7 +24,6 @@ const Header = ({ onMenuClick }) => {
     }
   };
 
-  // ✅ Toast function to show messages
   const showToast = (message, type = 'success') => {
     setToast({ show: true, message, type });
     setTimeout(() => setToast({ show: false, message: '', type: '' }), 3000);
@@ -43,43 +43,50 @@ const Header = ({ onMenuClick }) => {
     <>
       <header className="admin-header">
         <div className="header-left">
-          <button className="menu-toggle-btn" onClick={onMenuClick}>
-            <Menu size={24} />
+          <button
+            className="menu-toggle-btn"
+            onClick={onMenuClick}
+            aria-label="Toggle sidebar"
+          >
+            <Menu size={20} />
           </button>
-          <h1>Admin Dashboard</h1>
+          <h1>Khodiyar Oil Mill Admin</h1>
         </div>
 
-        <div className="profile-menu-container" ref={dropdownRef}>
-          <button
-            className="profile-icon-btn"
-            onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-          >
-            <User size={24} />
-          </button>
+        <div className="header-right">
+          <Link href="/" target="_blank" className="header-site-link">
+            <ExternalLink size={14} />
+            <span>Live Site</span>
+          </Link>
 
-          {isDropdownOpen && (
-            <div className="dropdown-menu">
-              <button className="dropdown-item">
-                <User size={20} /> Profile
-              </button>
-              <button className="dropdown-item" onClick={handleLogout}>
-                <LogOut size={20} /> Logout
-              </button>
-            </div>
-          )}
+          <div className="profile-menu-container" ref={dropdownRef}>
+            <button
+              className="profile-icon-btn"
+              onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+              aria-label="Account menu"
+            >
+              <User size={19} />
+            </button>
+
+            {isDropdownOpen && (
+              <div className="dropdown-menu">
+                <button className="dropdown-item" type="button">
+                  <User size={17} /> Admin Account
+                </button>
+                <button className="dropdown-item" type="button" onClick={handleLogout}>
+                  <LogOut size={17} /> Logout
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </header>
 
-      {/* ✅ Toast Notification */}
       {toast.show && (
         <div
           className={`toast ${toast.type === 'success' ? 'toast-success' : 'toast-error'}`}
         >
-          {toast.type === 'success' ? (
-            <CheckCircle size={20} />
-          ) : (
-            <XCircle size={20} />
-          )}
+          {toast.type === 'success' ? <CheckCircle size={18} /> : <XCircle size={18} />}
           <span>{toast.message}</span>
         </div>
       )}
