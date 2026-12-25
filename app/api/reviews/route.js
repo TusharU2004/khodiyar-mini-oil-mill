@@ -1,8 +1,8 @@
-// app/api/reviews/route.js
 import { createConnection } from '@/lib/db';
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/auth';
 
-// GET => list reviews
+// GET => list reviews (public)
 export async function GET() {
   try {
     const db = await createConnection();
@@ -17,18 +17,14 @@ export async function GET() {
   }
 }
 
-// POST => create review
 export async function POST(req) {
+  const authError = await requireAdmin();
+  if (authError) return authError;
+
   try {
     const body = await req.json();
-    const {
-      reviewer_name,
-      rating,
-      review_text,
-      review_date
-    } = body;
+    const { reviewer_name, rating, review_text, review_date } = body;
 
-    // Basic validation
     if (!reviewer_name || !review_text || typeof rating === 'undefined' || rating === null || !review_date) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
@@ -39,7 +35,6 @@ export async function POST(req) {
     }
 
     const db = await createConnection();
-
     const [result] = await db.query(
       `INSERT INTO reviews
         (reviewer_name, rating, review_text, review_date, created_at)

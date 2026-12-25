@@ -108,16 +108,16 @@ export default function SalesPage() {
                 const res = await fetch(`/api/sales/${sale.id}`);
                 const data = await res.json();
                 setFormData({
-                    partyName: data.party_name,
+                    partyName: data.party_name || '',
                     partyMobile: data.party_mobile || '',
                     partyAddress: data.party_address || '',
                     salesDate: new Date(data.sales_date).toISOString().split('T')[0],
-                    billNo: data.bill_no,
-                    voucherNo: data.voucher_no,
-                    paymentType: data.payment_type,
-                    remarks: data.remarks,
-                    items: data.items.map((i) => ({ ...i, product_id: i.product_id.toString() })),
-                    discount: data.discount || 0,
+                    billNo: data.bill_no || '',
+                    voucherNo: data.voucher_no || '',
+                    paymentType: data.payment_type || 'credit',
+                    remarks: data.remarks || '',
+                    items: (data.items || []).map((i) => ({ ...i, product_id: i.product_id.toString() })),
+                    discount: Number(data.discount) || 0,
                 });
             } catch {
                 showToast('Failed to fetch sale details', 'error');
@@ -219,7 +219,7 @@ export default function SalesPage() {
             });
             if (!response.ok) {
                 const errorData = await response.json();
-                throw new Error(errorData.message || 'Failed to save the sales.');
+                throw new Error(errorData.error || errorData.message || 'Failed to save the sales.');
             }
             await fetchSales();
             handleCloseModal();

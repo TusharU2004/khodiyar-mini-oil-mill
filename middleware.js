@@ -1,18 +1,23 @@
 import { NextResponse } from 'next/server';
+import { SESSION_COOKIE_NAME, verifySessionToken } from './lib/auth';
 
-export function middleware(request) {
-  const sessionCookie = request.cookies.get('session');
+export async function middleware(request) {
+  const token = request.cookies.get(SESSION_COOKIE_NAME)?.value;
+  const session = await verifySessionToken(token);
+  const isAdmin = Boolean(session && session.user?.role === 'admin');
   const { pathname } = request.nextUrl;
 
-  // If the user is trying to access an admin route without a session, redirect to login
   if (pathname.startsWith('/admin') && !pathname.startsWith('/admin/login')) {
-    if (!sessionCookie) {
-      return NextResponse.redirect(new URL('/admin/login', request.url));
+    if (!isAdmin) {
+      const response = NextResponse.redirect(new URL('/admin/login', request.url));
+      if (token) {
+        response.cookies.delete(SESSION_COOKIE_NAME);
+      }
+      return response;
     }
   }
 
-  // If the user is on the login page with a session, redirect to dashboard
-  if (pathname.startsWith('/admin/login') && sessionCookie) {
+  if (pathname.startsWith('/admin/login') && isAdmin) {
     return NextResponse.redirect(new URL('/admin/dashboard', request.url));
   }
 

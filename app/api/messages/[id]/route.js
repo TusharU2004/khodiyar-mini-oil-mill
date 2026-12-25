@@ -1,10 +1,13 @@
-// app/api/messages/[id]/route.js
 import { createConnection } from '@/lib/db';
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/auth';
 
-export async function GET(req, { params }) {
+export async function GET(req, context) {
+  const authError = await requireAdmin();
+  if (authError) return authError;
+
   try {
-    const { id } = params;
+    const { id } = await context.params;
     const db = await createConnection();
     const [rows] = await db.query(
       `SELECT id, name, email, contact, subject, message_text, status, created_at, updated_at
@@ -20,14 +23,15 @@ export async function GET(req, { params }) {
   }
 }
 
-// PUT -> update (we'll allow marking status read/unread or editing subject/message)
-export async function PUT(req, { params }) {
+export async function PUT(req, context) {
+  const authError = await requireAdmin();
+  if (authError) return authError;
+
   try {
-    const { id } = params;
+    const { id } = await context.params;
     const body = await req.json();
     const { name, email, contact, subject, message_text, status } = body;
 
-    // Basic check: at least one field must be provided
     if (
       typeof name === 'undefined' &&
       typeof email === 'undefined' &&
@@ -40,8 +44,6 @@ export async function PUT(req, { params }) {
     }
 
     const db = await createConnection();
-
-    // Build dynamic set clause
     const updates = [];
     const values = [];
     if (typeof name !== 'undefined') { updates.push('name = ?'); values.push(name); }
@@ -66,9 +68,12 @@ export async function PUT(req, { params }) {
   }
 }
 
-export async function DELETE(req, { params }) {
+export async function DELETE(req, context) {
+  const authError = await requireAdmin();
+  if (authError) return authError;
+
   try {
-    const { id } = params;
+    const { id } = await context.params;
     const db = await createConnection();
     const [result] = await db.query('DELETE FROM contact_messages WHERE id = ?', [id]);
     if (result.affectedRows === 0) {

@@ -41,10 +41,11 @@ You will also need a MySQL database.
     Create a `.env.local` file in the root of your project and add the following environment variables:
 
     ```
-    DB_HOST=your_database_host
-    DB_USER=your_database_user
-    DB_PASSWORD=your_database_password
-    DB_NAME=your_database_name
+    DATABASE_HOST=your_database_host
+    DATABASE_USER=your_database_user
+    DATABASE_PASSWORD=your_database_password
+    DATABASE_NAME=your_database_name
+    SESSION_SECRET=a_long_random_secret_string_at_least_32_chars
     ```
 
 ## Available Scripts

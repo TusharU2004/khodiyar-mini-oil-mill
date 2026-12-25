@@ -1,8 +1,11 @@
-// app/api/messages/route.js
 import { createConnection } from '@/lib/db';
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/auth';
 
 export async function GET() {
+  const authError = await requireAdmin();
+  if (authError) return authError;
+
   try {
     const db = await createConnection();
     const [rows] = await db.query(
@@ -17,6 +20,9 @@ export async function GET() {
 }
 
 export async function POST(req) {
+  const authError = await requireAdmin();
+  if (authError) return authError;
+
   try {
     const body = await req.json();
     const { name, email, contact = null, subject = null, message_text } = body;

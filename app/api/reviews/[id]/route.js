@@ -1,11 +1,13 @@
-// app/api/reviews/[id]/route.js
 import { createConnection } from '@/lib/db';
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/auth';
 
-// GET => single review by id
-export async function GET(req, { params }) {
+export async function GET(req, context) {
+  const authError = await requireAdmin();
+  if (authError) return authError;
+
   try {
-    const { id } = params;
+    const { id } = await context.params;
     const db = await createConnection();
     const [rows] = await db.query(
       `SELECT id, reviewer_name, rating, review_text, review_date, created_at, updated_at
@@ -22,19 +24,15 @@ export async function GET(req, { params }) {
   }
 }
 
-// PUT => update review by id
-export async function PUT(req, { params }) {
-  try {
-    const { id } = params;
-    const body = await req.json();
-    const {
-      reviewer_name,
-      rating,
-      review_text,
-      review_date
-    } = body;
+export async function PUT(req, context) {
+  const authError = await requireAdmin();
+  if (authError) return authError;
 
-    // Basic validation (allow partial? here require all fields like your front-end sends)
+  try {
+    const { id } = await context.params;
+    const body = await req.json();
+    const { reviewer_name, rating, review_text, review_date } = body;
+
     if (!reviewer_name || !review_text || typeof rating === 'undefined' || rating === null || !review_date) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
@@ -45,7 +43,6 @@ export async function PUT(req, { params }) {
     }
 
     const db = await createConnection();
-
     const [result] = await db.query(
       `UPDATE reviews
        SET reviewer_name = ?, rating = ?, review_text = ?, review_date = ?, updated_at = NOW()
@@ -57,21 +54,24 @@ export async function PUT(req, { params }) {
       return NextResponse.json({ error: 'Review not found' }, { status: 404 });
     }
 
-    // return updated record (optional)
-    const [rows] = await db.query(`SELECT id, reviewer_name, rating, review_text, review_date, created_at, updated_at FROM reviews WHERE id = ? LIMIT 1`, [id]);
-
+    const [rows] = await db.query(
+      `SELECT id, reviewer_name, rating, review_text, review_date, created_at, updated_at
+       FROM reviews WHERE id = ? LIMIT 1`,
+      [id]
+    );
     return NextResponse.json(rows[0]);
   } catch (err) {
     return NextResponse.json({ error: err.message }, { status: 500 });
   }
 }
 
-// DELETE => delete review by id
-export async function DELETE(req, { params }) {
-  try {
-    const { id } = params;
-    const db = await createConnection();
+export async function DELETE(req, context) {
+  const authError = await requireAdmin();
+  if (authError) return authError;
 
+  try {
+    const { id } = await context.params;
+    const db = await createConnection();
     const [result] = await db.query(`DELETE FROM reviews WHERE id = ?`, [id]);
 
     if (result.affectedRows === 0) {

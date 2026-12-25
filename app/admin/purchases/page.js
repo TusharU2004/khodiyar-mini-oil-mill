@@ -131,13 +131,14 @@ export default function PurchasesPage() {
                 if (!res.ok) throw new Error('Could not fetch purchase details');
                 const data = await res.json();
                 setFormData({
-                    partyName: data.party_name,
+                    partyName: data.party_name || '',
                     purchaseDate: new Date(data.purchase_date).toISOString().split('T')[0],
-                    billNo: data.bill_no,
-                    voucherNo: data.voucher_no,
-                    paymentType: data.payment_type,
-                    remarks: data.remarks,
-                    items: data.items.map(item => ({ ...item, product_id: item.product_id.toString() }))
+                    billNo: data.bill_no || '',
+                    voucherNo: data.voucher_no || '',
+                    paymentType: data.payment_type || 'credit',
+                    remarks: data.remarks || '',
+                    discount: Number(data.discount) || 0,
+                    items: (data.items || []).map(item => ({ ...item, product_id: item.product_id.toString() }))
                 });
             } catch (err) {
                 showToast(err.message, 'error');
@@ -252,7 +253,7 @@ export default function PurchasesPage() {
             if (!response.ok) {
                 // Try to get a more specific error from the API if possible
                 const errorData = await response.json();
-                throw new Error(errorData.message || 'Failed to save the purchase.');
+                throw new Error(errorData.error || errorData.message || 'Failed to save the purchase.');
             }
 
             // Step 3: Refresh the purchases list, not the products list.

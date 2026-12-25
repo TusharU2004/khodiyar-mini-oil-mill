@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server";
 import { createConnection } from "@/lib/db";
+import { requireAdmin } from "@/lib/auth";
 
-// GET all contact messages
+// GET all contact messages (admin only)
 export async function GET() {
+  const authError = await requireAdmin();
+  if (authError) return authError;
+
   try {
     const db = await createConnection();
     const [rows] = await db.query(`
@@ -15,7 +19,7 @@ export async function GET() {
   }
 }
 
-// POST new contact message
+// POST new contact message (public — website contact form)
 export async function POST(req) {
   try {
     const data = await req.json();
@@ -23,7 +27,6 @@ export async function POST(req) {
 
     const { name, email, contact, subject, reason } = data || {};
 
-    // Basic validation (match style from your sales API)
     if (!name || !email || !contact || !subject) {
       return NextResponse.json({ error: "Missing required fields." }, { status: 400 });
     }
@@ -34,9 +37,7 @@ export async function POST(req) {
       [name, email, contact, subject, reason || null]
     );
 
-    const insertedId = result.insertId;
-
-    return NextResponse.json({ success: true, id: insertedId });
+    return NextResponse.json({ success: true, id: result.insertId });
   } catch (error) {
     console.error("Error saving contact message:", error);
     return NextResponse.json({ error: error.message }, { status: 500 });

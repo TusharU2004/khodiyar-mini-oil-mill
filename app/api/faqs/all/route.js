@@ -1,9 +1,11 @@
-// app/api/faqs/all/route.js
 import { createConnection } from '@/lib/db';
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/auth';
 
-// GET => list all faqs
 export async function GET() {
+  const authError = await requireAdmin();
+  if (authError) return authError;
+
   try {
     const db = await createConnection();
     const [rows] = await db.query(
