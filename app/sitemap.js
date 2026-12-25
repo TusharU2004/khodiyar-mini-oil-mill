@@ -18,6 +18,17 @@ export default function sitemap() {
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 1.0,
+      videos: [
+        {
+          title: 'Inside Khodiyar Oil Mill — Pure Groundnut Oil Making Process Near Rajkot',
+          thumbnail_loc: `${SITE_URL}/videos/mill-poster.jpg`,
+          description:
+            'Take a 1-minute tour of Khodiyar Oil Mill in Motavadala, Kalavad (near Rajkot) to see how we craft 100% pure, chemical-free, traditionally steam-heated groundnut oil.',
+          content_loc: `${SITE_URL}/videos/mill-process.mp4`,
+          duration: 61,
+          publication_date: '2026-12-23T08:30:00+05:30',
+        },
+      ],
     },
     {
       url: `${SITE_URL}/groundnut-oil-rajkot`,
